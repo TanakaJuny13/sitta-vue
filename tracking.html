@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>SITTA | Tracking</title>
+
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <div id="app" class="tracking-container">
+            <nav>
+                <div class="nav-title">
+                    <span>SITTA</span>
+                </div>
+                <div class="nav-list">
+                    <a href="index.html">
+                        <div class="nav-menu">DASHBOARD</div>
+                    </a>
+                    <a href="tracking.html">
+                        <div class="nav-menu active">TRACKING</div>
+                    </a>
+                    <a href="stock.html">
+                        <div class="nav-menu">STOCK</div>
+                    </a>
+                </div>
+            </nav>
+            <main>
+                <div class="card">
+                    <h2>Tambah Delivery Order</h2>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Nomor DO</label>
+                            <input type="text" :value="nomorDO" readonly />
+                        </div>
+
+                        <div class="form-group">
+                            <label>NIM</label>
+                            <input type="text" v-model="form.nim" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nama</label>
+                            <input type="text" v-model="form.nama" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Ekspedisi</label>
+                            <select v-model="form.ekspedisi">
+                                <option value="">Pilih</option>
+                                <option>JNE Regular</option>
+                                <option>JNE Express</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Paket Bahan Ajar</label>
+                            <select v-model="selectedPaketKode">
+                                <option value="">Pilih Paket</option>
+
+                                <option v-for="item in paket" :key="item.kode" :value="item.kode">{{ item.kode }} - {{ item.nama }}</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tanggal Kirim</label>
+                            <input type="date" v-model="form.tanggal" />
+                        </div>
+                    </div>
+
+                    <div class="card" v-if="selectedPaket">
+                        <h3>Detail Paket</h3>
+
+                        <ul>
+                            <li v-for="item in selectedPaket.isi" :key="item">{{ item }}</li>
+                        </ul>
+
+                        <p>
+                            Total Harga:
+                            <strong> Rp {{ selectedPaket.harga.toLocaleString('id-ID') }} </strong>
+                        </p>
+                    </div>
+
+                    <button @click="tambahDO" class="btn success">Tambah DO</button>
+
+                    <p class="error" v-if="errorMessage">{{ errorMessage }}</p>
+                </div>
+
+                <div class="card">
+                    <h2>Daftar Delivery Order</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No DO</th>
+                                <th>NIM</th>
+                                <th>Nama</th>
+                                <th>Ekspedisi</th>
+                                <th>Paket</th>
+                                <th>Tanggal</th>
+                                <th>Total Harga</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr v-for="item in deliveryOrders" :key="item.nomorDO">
+                                <td>{{ item.nomorDO }}</td>
+                                <td>{{ item.nim }}</td>
+                                <td>{{ item.nama }}</td>
+                                <td>{{ item.ekspedisi }}</td>
+                                <td>{{ item.namaPaket }}</td>
+                                <td>{{ item.tanggal }}</td>
+                                <td>Rp {{ item.totalHarga.toLocaleString('id-ID') }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+        <script src="js/dataBahanAjar.js" type="module"></script>
+        <script src="js/stock-app.js" type="module"></script>
+    </body>
+</html>
